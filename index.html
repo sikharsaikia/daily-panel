@@ -508,9 +508,9 @@ var SESSIONS={
        note:"Heavy dumbbell. Once it gets awkward to hold, move to barbell back squat in the rack.",v:YT+"gm4ln6PO4rc",vt:"How to PROPERLY Goblet Squat"},
       {id:"rdl",n:"Romanian deadlift",sets:3,lo:8,hi:8,rest:90,kind:"w",inc:"bar",
        note:"Barbell or dumbbells.",v:YT+"aa57T45iFSE",vt:"Dumbbell RDL — NASM"},
-      {id:"leg-press",n:"Leg press",sets:3,lo:10,hi:10,rest:75,kind:"w",inc:"machine",
+      {id:"leg-press",n:"Leg press",sets:3,lo:10,hi:10,rest:75,kind:"w",inc:"machine",unit:"plates",start:7,
        note:"Seated leg press machine.",v:YT+"K5n2vg3oZa4",vt:"How to PROPERLY Leg Press"},
-      {id:"leg-curl",n:"Leg curl",sets:3,lo:10,hi:10,rest:60,kind:"w",inc:"machine",
+      {id:"leg-curl",n:"Leg curl",sets:3,lo:10,hi:10,rest:60,kind:"w",inc:"machine",unit:"plates",start:4,
        note:"Leg curl machine.",v:YT+"WfTIbUbKsPU",vt:"Leg curl + extension walkthrough"},
       {id:"knee-raise",n:"Hanging knee raise",sets:3,lo:10,hi:10,rest:45,kind:"bw",inc:"bw",
        note:"Pull-up bar. Swap for a 3 × 40s plank if grip fails first.",v:YT+"l7OroezzX9k",vt:"Hanging Knee Raise tutorial"}
@@ -518,24 +518,24 @@ var SESSIONS={
   UL:{dow:2,name:"Upper body",tag:"Light",superset:true,
     cue:"Supersets — A1, 30s, A2, 60s, back to A1. Use a weight you could manage for 4 more reps than written. This session should end with you feeling better than you started.",
     ex:[
-      {id:"lat-pulldown",g:"A1",n:"Lat pulldown",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"machine",
+      {id:"lat-pulldown",g:"A1",n:"Lat pulldown",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"machine",unit:"plates",start:5,
        note:"Multi-station.",v:YT+"SALxEARiMkw",vt:"Lat Pulldowns — avoid mistakes"},
-      {id:"chest-press",g:"A2",n:"Chest press",sets:3,lo:12,hi:12,rest:60,kind:"w",inc:"machine",
+      {id:"chest-press",g:"A2",n:"Chest press",sets:3,lo:12,hi:12,rest:60,kind:"w",inc:"machine",unit:"plates",start:5,
        note:"Multi-station. Seat height so the handles sit at mid-chest."},
       {id:"cable-row",g:"B1",n:"Seated cable row",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"machine",
        note:"Low pulley.",v:YT+"7BkgqzC6WsM",vt:"How to PROPERLY Seated Cable Row"},
       {id:"db-shoulder-press",g:"B2",n:"Dumbbell shoulder press",sets:3,lo:12,hi:12,rest:60,kind:"w",inc:"db",
        note:"Seated, light.",v:YT+"fuQpuu--bMI",vt:"Seated DB Shoulder Press guide"},
-      {id:"triceps-pushdown",g:"C1",n:"Cable triceps pushdown",sets:2,lo:15,hi:15,rest:30,kind:"w",inc:"machine",
-       note:"Cable stack, single handle or straight bar — no rope needed.",v:YT+"d-ySLTHUgQA",vt:"Triceps Pushdown technique"},
-      {id:"db-curl",g:"C2",n:"Dumbbell curl",sets:2,lo:15,hi:15,rest:45,kind:"w",inc:"db",
+      {id:"triceps-pushdown",g:"C1",n:"Tricep machine",sets:3,lo:12,hi:15,rest:30,kind:"w",inc:"stack510",start:20,
+       note:"The stack is labelled in kg — 5 kg a notch to 20, then 10 kg. Elbows pinned, let the weight come back under control.",v:YT+"d-ySLTHUgQA",vt:"Triceps pushdown technique"},
+      {id:"db-curl",g:"C2",n:"Dumbbell curl",sets:3,lo:12,hi:15,rest:45,kind:"w",inc:"db",
        note:"Elbows pinned, no swinging. That's the whole cue."},
       {id:"rear-delt-fly",g:"D",n:"Chest-supported rear-delt fly",sets:3,lo:15,hi:15,rest:45,kind:"w",inc:"db",
        note:"Bench at 30–45°, chest down, light dumbbells. Replaces the face pull — same job: rear delts, upper back, posture.",
        v:YS+"chest+supported+rear+delt+fly+proper+form",vt:"Search: chest-supported rear delt fly"}
     ]},
   UH:{dow:4,name:"Upper body",tag:"Heavy",heavy:true,
-    cue:"The other genuinely hard day. Two in reserve, full rests.",
+    cue:"The other genuinely hard day. Two in reserve, full rests. Arms are the last pair — they are the first thing to drop when the 45 minutes run out.",
     shortNote:"Short version: the first three exercises only.",
     ex:[
       {id:"bench-press",n:"Bench press",sets:4,lo:6,hi:8,rest:90,kind:"w",inc:"bar",
@@ -547,7 +547,13 @@ var SESSIONS={
       {id:"db-shoulder-press",n:"Dumbbell shoulder press",sets:3,lo:8,hi:8,rest:75,kind:"w",inc:"db",
        note:"Heavier than Tuesday.",v:YT+"fuQpuu--bMI",vt:"Seated DB Shoulder Press guide"},
       {id:"pallof",n:"Pallof press",sets:2,lo:12,hi:12,rest:45,kind:"each",inc:"machine",
-       note:"Cable stack, standing side-on.",v:YT+"dBAmQ9bx3JA",vt:"Pallof Press tutorial"}
+       note:"Cable stack, standing side-on.",v:YT+"dBAmQ9bx3JA",vt:"Pallof Press tutorial"},
+      {id:"ez-curl",g:"E1",n:"EZ-bar curl",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"bar",start:15,
+       note:"Curl bar. Heavier than Tuesday's dumbbells, fewer reps. Elbows still pinned.",
+       v:YS+"ez+bar+curl+proper+form",vt:"Search: EZ-bar curl"},
+      {id:"triceps-pushdown",g:"E2",n:"Tricep machine",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"stack510",start:25,
+       note:"Same machine as Tuesday, heavier for fewer reps. Last thing in the session — if the 45 minutes are up, this is what goes.",
+       v:YT+"d-ySLTHUgQA",vt:"Triceps pushdown technique"}
     ]},
   LL:{dow:5,name:"Lower body",tag:"Light",superset:true,
     cue:"Supersets again, higher reps, and nothing that leaves you sore into the weekend. Legs get their second dose four days after Monday.",
@@ -555,11 +561,11 @@ var SESSIONS={
     ex:[
       {id:"split-squat",g:"A1",n:"Bulgarian split squat",sets:3,lo:10,hi:10,rest:30,kind:"each",inc:"db",
        note:"Bodyweight or light dumbbells, rear foot on the bench.",v:YT+"hiLF_pF3EJM",vt:"Bulgarian Split Squat — proper form"},
-      {id:"leg-extension",g:"A2",n:"Leg extension",sets:3,lo:15,hi:15,rest:60,kind:"w",inc:"machine",
+      {id:"leg-extension",g:"A2",n:"Leg extension",sets:3,lo:15,hi:15,rest:60,kind:"w",inc:"machine",unit:"plates",start:3,
        note:"Machine, light, controlled.",v:YT+"WfTIbUbKsPU",vt:"Leg curl + extension walkthrough"},
       {id:"rdl",g:"B1",n:"Dumbbell Romanian deadlift",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"db",
        note:"Roughly half of Monday's weight.",v:YT+"aa57T45iFSE",vt:"Dumbbell RDL — NASM"},
-      {id:"leg-curl",g:"B2",n:"Leg curl",sets:3,lo:15,hi:15,rest:60,kind:"w",inc:"machine",
+      {id:"leg-curl",g:"B2",n:"Leg curl",sets:3,lo:15,hi:15,rest:60,kind:"w",inc:"machine",unit:"plates",start:3,
        note:"Same machine as the extension."},
       {id:"calf-raise",g:"C",n:"Standing calf raise",sets:2,lo:15,hi:15,rest:45,kind:"w",inc:"db",
        note:"Dumbbells, or on the leg press. Full stretch at the bottom, pause at the top."},
@@ -773,28 +779,60 @@ function pastInstances(k,before){
     .map(function(d){ return {d:d,rec:S.sess[d]}; });
 }
 function setsOf(rec,id){ return (rec.ex[id]||[]).filter(function(x){ return x && x.r!=null; }); }
-function stepFor(inc){ return (inc==="db"||inc==="bar")?2.5:null; }
+/* Machines whose stack is loaded with plates are counted in plates, not kilos —
+   the number on the pin is the only honest unit when nobody has weighed them.
+   The tricep machine is labelled in kg but climbs in 5s to 20 and 10s after. */
+function unitOf(ex){ return ex.unit==="plates" ? "plates" : "kg"; }
+function fmtLoad(ex,w){
+  if(w==null) return "";
+  if(ex.unit==="plates") return w + (w===1 ? " plate" : " plates");
+  return w + " kg";
+}
+function nextLoad(ex,w){
+  if(w==null) return null;
+  if(ex.unit==="plates") return w+1;
+  if(ex.inc==="stack510") return w<20 ? w+5 : w+10;
+  if(ex.inc==="db"||ex.inc==="bar") return Math.round((w+2.5)*100)/100;
+  return null;
+}
+function deloadLoad(ex,w){
+  if(w==null) return null;
+  if(ex.unit==="plates") return Math.max(1, Math.round(w*0.8));
+  if(ex.inc==="stack510") return w<=20 ? Math.max(5,w-5) : w-10;
+  return Math.round(w*0.8*2)/2;
+}
 function allAtTop(list,ex){
   if(!list.length) return false;
   var w=list[0].w;
   return list.every(function(s){ return s.r>=ex.hi && (w==null || s.w===w); });
 }
 function suggest(k,ex,d){
-  var hist=pastInstances(k,d);
-  var a=hist[0]?setsOf(hist[0].rec,ex.id):[];
+  var hist=pastInstances(k,d), found=[];
+  for(var hi=0; hi<hist.length && found.length<2; hi++){
+    var prev=setsOf(hist[hi].rec,ex.id);
+    if(prev.length) found.push(prev);
+  }
+  var a=found[0]||[];
   if(!a.length){
+    if(ex.start!=null){
+      return {first:true, w:ex.start,
+              text:"First time. Start at "+fmtLoad(ex,ex.start)+" and see how "+ex.lo+" reps feel — two still in the tank."};
+    }
     return {first:true,text:"First time. Pick something you could do for "+ex.lo+(ex.kind==="time"?" seconds":" reps")+" with two still in the tank."};
   }
   var lastW=a[0].w;
-  var out={w:lastW, lastText:"Last: "+(lastW!=null?lastW+" kg × ":"")+a.map(function(s){return s.r;}).join(", ")};
-  var b=hist[1]?setsOf(hist[1].rec,ex.id):[];
+  var out={w:lastW, lastText:"Last: "+(lastW!=null?fmtLoad(ex,lastW)+" × ":"")+a.map(function(s){return s.r;}).join(", ")};
+  var b=found[1]||[];
   var twice=allAtTop(a,ex)&&allAtTop(b,ex)&&(b.length?b[0].w===lastW:false);
   if(twice){
-    var st=stepFor(ex.inc);
-    if(st!=null&&lastW!=null){
-      out.w=Math.round((lastW+st)*100)/100;
-      out.text="Top of the range twice running → go to "+out.w+" kg, back to "+ex.lo+" reps.";
-    } else if(ex.inc==="machine"&&lastW!=null){
+    var nx=nextLoad(ex,lastW);
+    if(nx!=null){
+      out.w=nx;
+      out.text="Top of the range twice running → go to "+fmtLoad(ex,nx)+", back to "+ex.lo+" reps.";
+      if(lastW>0 && nx/lastW>1.2){
+        out.text+=" That is a big jump on this stack — if "+ex.lo+" reps won't go, stay at "+fmtLoad(ex,lastW)+" and add reps instead.";
+      }
+    } else if(lastW!=null){
       out.text="Top of the range twice running → move up one pin and start again at "+ex.lo+".";
     } else {
       out.text="Top of the range twice running → add a rep, or add a little weight if you have it.";
@@ -805,31 +843,34 @@ function suggest(k,ex,d){
     out.text="Same weight, one more rep on each set than last time.";
   }
   if(isDeload(d)&&lastW!=null){
-    out.w=Math.round(lastW*0.8*2)/2;
-    out.text="Deload — 20% off, two sets. Target "+out.w+" kg, and stop well short.";
+    out.w=deloadLoad(ex,lastW);
+    out.text="Deload — lighter, two sets. Target "+fmtLoad(ex,out.w)+", and stop well short.";
   }
   return out;
 }
 
 function buildSteps(k,d){
-  var s=SESSIONS[k], list=activeEx(k,d), steps=[];
-  if(s.superset){
-    var order=[], seen={};
-    list.forEach(function(e){ var L=e.g?e.g.charAt(0):"_"; if(!seen[L]){ seen[L]=1; order.push(L); } });
-    order.forEach(function(L){
-      var members=list.filter(function(e){ return (e.g?e.g.charAt(0):"_")===L; });
+  /* Exercises sharing a group letter run round by round — A1, A2, A1, A2 — whether
+     the whole session is supersetted or only its last pair is. Everything else runs
+     one exercise at a time, in the order written. */
+  var list=activeEx(k,d), steps=[], i=0;
+  while(i<list.length){
+    var L=list[i].g?list[i].g.charAt(0):null;
+    if(L){
+      var members=[], j=i;
+      while(j<list.length && list[j].g && list[j].g.charAt(0)===L){ members.push(list[j]); j++; }
       var rounds=Math.max.apply(null,members.map(function(e){ return setsFor(e,k,d); }));
       for(var r=0;r<rounds;r++){
         members.forEach(function(e){
           if(r<setsFor(e,k,d)) steps.push({ex:e,i:r,total:setsFor(e,k,d),L:L});
         });
       }
-    });
-  } else {
-    list.forEach(function(e){
-      var n=setsFor(e,k,d);
-      for(var r=0;r<n;r++) steps.push({ex:e,i:r,total:n});
-    });
+      i=j;
+    } else {
+      var n=setsFor(list[i],k,d);
+      for(var r2=0;r2<n;r2++) steps.push({ex:list[i],i:r2,total:n});
+      i++;
+    }
   }
   return steps;
 }
@@ -1350,7 +1391,7 @@ function renderLift(host,k){
   var lastL=null, firstOpen=false;
   steps.forEach(function(st,idx){
     var ex=st.ex;
-    if(s.superset&&st.L&&st.L!==lastL){
+    if(st.L&&st.L!==lastL){
       lastL=st.L;
       var mem=activeEx(k,date).filter(function(e){ return (e.g?e.g.charAt(0):"_")===st.L; });
       var isPair=mem.length===2 && mem.every(function(e){ return e.g && e.g.length===2; });
@@ -1390,7 +1431,7 @@ function renderLift(host,k){
       var tick=el("span","tick");
       tick.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 7"/></svg>';
       rc.appendChild(tick);
-      var txt=(entry.w!=null&&entry.w!==0?entry.w+" kg × ":"")+entry.r+(ex.kind==="time"?"s":"")+
+      var txt=(entry.w!=null&&entry.w!==0?fmtLoad(ex,entry.w)+" × ":"")+entry.r+(ex.kind==="time"?"s":"")+
               ((ex.kind==="each"||ex.kind==="time")?" each side":"");
       rc.appendChild(el("span",null,txt));
       var undo=el("button","btn ghost small","Undo"); undo.type="button";
@@ -1402,9 +1443,12 @@ function renderLift(host,k){
       var er=el("div","entry");
       var wf=el("div","f"), rf=el("div","f");
       var needW=(ex.kind==="w"||ex.kind==="each");
-      var wl=el("label",null,needW?"kg":"added kg");
+      var plates=ex.unit==="plates";
+      var wl=el("label",null,needW?(plates?"plates":"kg"):"added kg");
       wl.setAttribute("for","w-"+idx);
-      var wIn=el("input"); wIn.id="w-"+idx; wIn.type="number"; wIn.inputMode="decimal"; wIn.step="0.5";
+      var wIn=el("input"); wIn.id="w-"+idx; wIn.type="number";
+      wIn.inputMode=plates?"numeric":"decimal";
+      wIn.step=plates?"1":(ex.inc==="stack510"?"5":"0.5");
       wIn.placeholder=needW?"—":"0";
       var prevSet=st.i>0?arr[st.i-1]:null;
       if(prevSet&&prevSet.w!=null) wIn.value=prevSet.w;
@@ -1529,7 +1573,7 @@ function liftOptions(){
     SESSIONS[k].ex.forEach(function(e){
       if(e.kind==="w"||e.kind==="each"){
         var id=k+"|"+e.id;
-        if(!seen[id]){ seen[id]=1; out.push({id:id,k:k,ex:e,label:e.n+" · "+SESSIONS[k].tag}); }
+        if(!seen[id]){ seen[id]=1; out.push({id:id,k:k,ex:e,label:e.n+" · "+SESSIONS[k].tag+(e.unit==="plates"?" (plates)":"")}); }
       }
     });
   });
@@ -1627,13 +1671,14 @@ function renderTrend(){
   var sel=opts.filter(function(o){ return o.id===pick.value; })[0]||opts[0];
   if(sel) pick.value=sel.id;
   var lh=sel?topSetHistory(sel.k,sel.ex.id):[];
+  var selEx = sel?sel.ex:null;
   lineChart($("chart-lift"),lh.map(function(x){
-    return {x:daysBetween(START,x.d),y:x.w,label:fmt(x.d)+" — "+x.w+" kg × "+x.r,xLabel:fmt(x.d)};
-  }),{dp:1,alt:"Top set weight over time",empty:"Log this lift and its top set plots here."});
+    return {x:daysBetween(START,x.d),y:x.w,label:fmt(x.d)+" — "+(selEx?fmtLoad(selEx,x.w):x.w)+" × "+x.r,xLabel:fmt(x.d)};
+  }),{dp:(selEx&&selEx.unit==="plates")?0:1,alt:"Top set over time",empty:"Log this lift and its top set plots here."});
   var lc=$("lift-caption");
   if(lh.length>1){
     var f0=lh[0].w, f1=lh[lh.length-1].w, pc=f0>0?Math.round((f1-f0)/f0*100):0;
-    lc.textContent="Top set "+f0+" kg → "+f1+" kg, "+(pc>=0?"up ":"down ")+Math.abs(pc)+"% across "+lh.length+" sessions. Strength up 30–50% is the six-month expectation.";
+    lc.textContent="Top set "+fmtLoad(selEx,f0)+" → "+fmtLoad(selEx,f1)+", "+(pc>=0?"up ":"down ")+Math.abs(pc)+"% across "+lh.length+" sessions. Strength up 30–50% is the six-month expectation.";
   } else if(lh.length===1) lc.textContent="One session logged. The second one is where progression starts.";
   else lc.textContent="Top set weight, session by session.";
 
@@ -1641,7 +1686,7 @@ function renderTrend(){
   var rowsL=[];
   opts.forEach(function(o){
     var h=topSetHistory(o.k,o.ex.id);
-    if(h.length) rowsL.push({label:o.ex.n,tag:SESSIONS[o.k].tag,first:h[0].w,last:h[h.length-1].w});
+    if(h.length) rowsL.push({label:o.ex.n,ex:o.ex,tag:SESSIONS[o.k].tag,first:h[0].w,last:h[h.length-1].w});
   });
   if(!rowsL.length) lt.appendChild(el("div","empty","Log a few sessions and every lift's progress lands here."));
   else {
@@ -1651,8 +1696,8 @@ function renderTrend(){
     rowsL.forEach(function(r){
       var tr=el("tr");
       tr.appendChild(el("td",null,r.label));
-      tr.appendChild(el("td","num",r.first+" kg"));
-      tr.appendChild(el("td","num",r.last+" kg"));
+      tr.appendChild(el("td","num",fmtLoad(r.ex,r.first)));
+      tr.appendChild(el("td","num",fmtLoad(r.ex,r.last)));
       var d2=Math.round((r.last-r.first)*10)/10;
       var td=el("td","num",(d2>0?"+":"")+d2);
       td.style.color=d2>0?"var(--good)":d2<0?"var(--warn)":"var(--muted)";

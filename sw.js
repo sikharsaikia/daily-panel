@@ -1,6 +1,6 @@
 /* Daily Panel — offline service worker.
    Bump CACHE when index.html changes so phones pick the new version up. */
-const CACHE = "daily-panel-v3-2026-11-15";
+const CACHE = "daily-panel-v4-2026-12-07";
 const SHELL = [
   "./",
   "./index.html",
