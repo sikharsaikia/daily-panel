@@ -255,6 +255,11 @@ ol.steps li:last-child{margin-bottom:0}
         <div class="row"><span class="mini" style="width:74px;flex:none">+45 min</span><span class="lbl">Breakfast <em>and</em> the whey scoop, together. 30 g protein.</span></div>
       </div>
     </div>
+
+    <div class="card">
+      <h2>Tonight's plate</h2>
+      <div data-dyn id="meal-link"></div>
+    </div>
   </section>
 
   <section class="screen" id="s-train" hidden>
@@ -454,6 +459,16 @@ ol.steps li:last-child{margin-bottom:0}
     </div>
 
     <div class="card">
+      <h2>Links</h2>
+      <p class="sub" style="margin-bottom:13px">The meal picker is a separate app. Paste its link once and a button for it appears on the Today tab. It is kept in your data rather than in the app, so it never travels with the published files.</p>
+      <div class="f">
+        <label for="meal-url">Meal picker link</label>
+        <input id="meal-url" type="url" inputmode="url" placeholder="https://..." style="font-size:14px">
+        <div class="hint">Needs a connection — unlike the rest of this app.</div>
+      </div>
+    </div>
+
+    <div class="card">
       <h2>Start over</h2>
       <p class="sub" style="margin-bottom:13px">Erases everything on this phone and returns to the seeded baseline. Any backup file you have saved is untouched.</p>
       <button class="btn danger" id="erase">Erase local data</button>
@@ -505,9 +520,9 @@ var SESSIONS={
     shortNote:"Short version if you're pressed or flat: the first three exercises only.",
     ex:[
       {id:"goblet-squat",n:"Goblet squat",sets:4,lo:6,hi:8,rest:90,kind:"w",inc:"db",
-       note:"Heavy dumbbell. Once it gets awkward to hold, move to barbell back squat in the rack.",v:YT+"gm4ln6PO4rc",vt:"How to PROPERLY Goblet Squat"},
-      {id:"rdl",n:"Romanian deadlift",sets:3,lo:8,hi:8,rest:90,kind:"w",inc:"bar",
-       note:"Barbell or dumbbells.",v:YT+"aa57T45iFSE",vt:"Dumbbell RDL — NASM"},
+       note:"Heavy dumbbell — the rack tops out at 25 kg. Once that is easy, or awkward to hold, move to barbell back squat in the rack.",v:YT+"gm4ln6PO4rc",vt:"How to PROPERLY Goblet Squat"},
+      {id:"rdl",n:"Romanian deadlift",sets:3,lo:8,hi:12,rest:90,kind:"w",inc:"bar",start:40,
+       note:"Barbell. Log the TOTAL — rod plus both plates, rod is 20 kg. Rep range runs to 12 because the next rung up is 10 kg away.",v:YT+"aa57T45iFSE",vt:"Dumbbell RDL — NASM"},
       {id:"leg-press",n:"Leg press",sets:3,lo:10,hi:10,rest:75,kind:"w",inc:"machine",unit:"plates",start:7,
        note:"Seated leg press machine.",v:YT+"K5n2vg3oZa4",vt:"How to PROPERLY Leg Press"},
       {id:"leg-curl",n:"Leg curl",sets:3,lo:10,hi:10,rest:60,kind:"w",inc:"machine",unit:"plates",start:4,
@@ -522,14 +537,14 @@ var SESSIONS={
        note:"Multi-station.",v:YT+"SALxEARiMkw",vt:"Lat Pulldowns — avoid mistakes"},
       {id:"chest-press",g:"A2",n:"Chest press",sets:3,lo:12,hi:12,rest:60,kind:"w",inc:"machine",unit:"plates",start:5,
        note:"Multi-station. Seat height so the handles sit at mid-chest."},
-      {id:"cable-row",g:"B1",n:"Seated cable row",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"machine",
-       note:"Low pulley.",v:YT+"7BkgqzC6WsM",vt:"How to PROPERLY Seated Cable Row"},
+      {id:"cable-row",g:"B1",n:"Seated cable row",sets:3,lo:12,hi:12,rest:30,kind:"w",inc:"stack",
+       note:"Low pulley. Stack runs 5, 10, 15, 20, 25, 32.5, 40, 47.5, 55, 62.5, 70, 80 kg.",v:YT+"7BkgqzC6WsM",vt:"How to PROPERLY Seated Cable Row"},
       {id:"db-shoulder-press",g:"B2",n:"Dumbbell shoulder press",sets:3,lo:12,hi:12,rest:60,kind:"w",inc:"db",
-       note:"Seated, light.",v:YT+"fuQpuu--bMI",vt:"Seated DB Shoulder Press guide"},
-      {id:"triceps-pushdown",g:"C1",n:"Tricep machine",sets:3,lo:12,hi:15,rest:30,kind:"w",inc:"stack510",start:20,
-       note:"The stack is labelled in kg — 5 kg a notch to 20, then 10 kg. Elbows pinned, let the weight come back under control.",v:YT+"d-ySLTHUgQA",vt:"Triceps pushdown technique"},
+       note:"Seated, light. Log the number on ONE bell — 10 kg means a 10 in each hand.",v:YT+"fuQpuu--bMI",vt:"Seated DB Shoulder Press guide"},
+      {id:"triceps-pushdown",g:"C1",n:"Tricep pulldown",sets:3,lo:12,hi:15,rest:30,kind:"w",inc:"stack",start:20,
+       note:"Elbows pinned, let the weight come back under control. Stack runs 5, 10, 15, 20, 25, 32.5, 40, 47.5, 55, 62.5, 70, 80 kg.",v:YT+"d-ySLTHUgQA",vt:"Triceps pushdown technique"},
       {id:"db-curl",g:"C2",n:"Dumbbell curl",sets:3,lo:12,hi:15,rest:45,kind:"w",inc:"db",
-       note:"Elbows pinned, no swinging. That's the whole cue."},
+       note:"Log the number on ONE bell — 5 kg means a 5 in each hand. Elbows pinned, no swinging."},
       {id:"rear-delt-fly",g:"D",n:"Chest-supported rear-delt fly",sets:3,lo:15,hi:15,rest:45,kind:"w",inc:"db",
        note:"Bench at 30–45°, chest down, light dumbbells. Replaces the face pull — same job: rear delts, upper back, posture.",
        v:YS+"chest+supported+rear+delt+fly+proper+form",vt:"Search: chest-supported rear delt fly"}
@@ -538,8 +553,8 @@ var SESSIONS={
     cue:"The other genuinely hard day. Two in reserve, full rests. Arms are the last pair — they are the first thing to drop when the 45 minutes run out.",
     shortNote:"Short version: the first three exercises only.",
     ex:[
-      {id:"bench-press",n:"Bench press",sets:4,lo:6,hi:8,rest:90,kind:"w",inc:"bar",
-       note:"Dumbbells to start; barbell in the rack once the dumbbells get unwieldy to set up alone.",v:YT+"pKZMNVbfUzQ",vt:"DB Bench Press — form + variations"},
+      {id:"bench-press",n:"Bench press",sets:4,lo:6,hi:10,rest:90,kind:"w",inc:"bar",start:40,
+       note:"Log the TOTAL — rod plus both plates. The empty rod is 20 kg and the smallest jump is 10 kg, so the rep range runs to 10 to earn it.",v:YT+"pKZMNVbfUzQ",vt:"DB Bench Press — form + variations"},
       {id:"pull-up",n:"Pull-up — negatives or assisted",sets:3,lo:6,hi:8,rest:90,kind:"bw",inc:"bw",
        note:"Rack pull-up bar. Under 5 clean reps, do slow 5-second negatives. Heavy lat pulldown 4 × 8 is a valid substitute.",v:YT+"sQyCyQcfXCw",vt:"Negative Pull-Ups — beginner progression"},
       {id:"db-row",n:"Single-arm dumbbell row",sets:3,lo:8,hi:8,rest:75,kind:"each",inc:"db",
@@ -548,11 +563,11 @@ var SESSIONS={
        note:"Heavier than Tuesday.",v:YT+"fuQpuu--bMI",vt:"Seated DB Shoulder Press guide"},
       {id:"pallof",n:"Pallof press",sets:2,lo:12,hi:12,rest:45,kind:"each",inc:"machine",
        note:"Cable stack, standing side-on.",v:YT+"dBAmQ9bx3JA",vt:"Pallof Press tutorial"},
-      {id:"ez-curl",g:"E1",n:"EZ-bar curl",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"bar",start:15,
-       note:"Curl bar. Heavier than Tuesday's dumbbells, fewer reps. Elbows still pinned.",
+      {id:"ez-curl",g:"E1",n:"EZ-bar curl",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"barez",start:15,
+       note:"Curl bar, total weight including the bar. This is where the small 2.25 plates earn their keep — a 10 kg jump on a curl is a wall, 4.5 kg is a step. Elbows still pinned.",
        v:YS+"ez+bar+curl+proper+form",vt:"Search: EZ-bar curl"},
-      {id:"triceps-pushdown",g:"E2",n:"Tricep machine",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"stack510",start:25,
-       note:"Same machine as Tuesday, heavier for fewer reps. Last thing in the session — if the 45 minutes are up, this is what goes.",
+      {id:"triceps-pushdown",g:"E2",n:"Tricep pulldown",sets:2,lo:8,hi:10,rest:45,kind:"w",inc:"stack",start:25,
+       note:"Same stack as Tuesday, heavier for fewer reps. Last thing in the session — if the 45 minutes are up, this is what goes.",
        v:YT+"d-ySLTHUgQA",vt:"Triceps pushdown technique"}
     ]},
   LL:{dow:5,name:"Lower body",tag:"Light",superset:true,
@@ -656,7 +671,7 @@ function activeEx(k,d){
 }
 
 var S=null;
-function blank(){ return {v:4,daily:{},weekly:{},blood:[],doc:{},sess:{},startW:null,targetW:null,lastExport:0,updated:0}; }
+function blank(){ return {v:4,daily:{},weekly:{},blood:[],doc:{},sess:{},mealUrl:null,startW:null,targetW:null,lastExport:0,updated:0}; }
 
 /* Start weight and target live in your data, not in the code, so the published
    files carry no personal numbers. Target defaults to 7% below start — the
@@ -697,6 +712,7 @@ function mergeState(a,b){
   out.startW = (b.startW!=null)?b.startW:a.startW;
   out.targetW = (b.targetW!=null)?b.targetW:a.targetW;
   out.lastExport=Math.max(a.lastExport||0,b.lastExport||0);
+  out.mealUrl = b.mealUrl || a.mealUrl || null;
   out.updated=Math.max(a.updated||0,b.updated||0);
   return out;
 }
@@ -788,17 +804,44 @@ function fmtLoad(ex,w){
   if(ex.unit==="plates") return w + (w===1 ? " plate" : " plates");
   return w + " kg";
 }
+
+/* What the gym can actually give you. Progression walks these rungs rather than
+   adding a tidy number the equipment cannot make.
+   bar  — 20 kg rod plus a matched pair of 5/10/15/20 plates. Log the TOTAL.
+   barez— the curl bar, where the small 2.25 plates earn their keep.
+   db   — the number stamped on ONE bell. */
+var LADDER = {
+  stack:[5,10,15,20,25,32.5,40,47.5,55,62.5,70,80],
+  db:[1.5,2.5,3,5,7.5,10,12.5,15,20,25],
+  bar:[20,30,40,50,60,70,80,90,100,110,120]
+};
+var EZ_STEP=4.5;
+
+function atLadderTop(ex,w){
+  var lad=LADDER[ex.inc];
+  return !!(lad && w!=null && w >= lad[lad.length-1]-1e-9);
+}
 function nextLoad(ex,w){
   if(w==null) return null;
   if(ex.unit==="plates") return w+1;
-  if(ex.inc==="stack510") return w<20 ? w+5 : w+10;
-  if(ex.inc==="db"||ex.inc==="bar") return Math.round((w+2.5)*100)/100;
+  var lad=LADDER[ex.inc];
+  if(lad){
+    for(var i=0;i<lad.length;i++){ if(lad[i] > w+1e-9) return lad[i]; }
+    return null;
+  }
+  if(ex.inc==="barez") return Math.round((w+EZ_STEP)*100)/100;
   return null;
 }
 function deloadLoad(ex,w){
   if(w==null) return null;
   if(ex.unit==="plates") return Math.max(1, Math.round(w*0.8));
-  if(ex.inc==="stack510") return w<=20 ? Math.max(5,w-5) : w-10;
+  var lad=LADDER[ex.inc];
+  if(lad){
+    var t=w*0.8, best=lad[0];
+    for(var i=0;i<lad.length;i++){ if(lad[i] <= t+1e-9) best=lad[i]; }
+    return best;
+  }
+  if(ex.inc==="barez") return Math.max(EZ_STEP, Math.round(w*0.8/EZ_STEP)*EZ_STEP);
   return Math.round(w*0.8*2)/2;
 }
 function allAtTop(list,ex){
@@ -832,6 +875,8 @@ function suggest(k,ex,d){
       if(lastW>0 && nx/lastW>1.2){
         out.text+=" That is a big jump on this stack — if "+ex.lo+" reps won't go, stay at "+fmtLoad(ex,lastW)+" and add reps instead.";
       }
+    } else if(lastW!=null && atLadderTop(ex,lastW)){
+      out.text="Top of the range twice running, and you are at the top of this stack — add reps, or slow the lowering right down, instead.";
     } else if(lastW!=null){
       out.text="Top of the range twice running → move up one pin and start again at "+ex.lo+".";
     } else {
@@ -1252,6 +1297,26 @@ function renderSession(){
   host.appendChild(wrap);
 }
 
+function renderMealLink(){
+  var host=$("meal-link"); if(!host) return;
+  host.innerHTML="";
+  var url=S.mealUrl;
+  if(url){
+    var a=el("a","btn","Open the meal picker");
+    a.href=url; a.target="_blank"; a.rel="noopener";
+    a.style.textDecoration="none";
+    host.appendChild(a);
+    host.appendChild(el("div","sub","Opens in a browser tab. It needs a connection; the rest of this app does not."));
+    host.lastChild.style.marginTop="9px";
+  } else {
+    var b=el("button","btn ghost","Add your meal picker link"); b.type="button";
+    b.addEventListener("click",function(){ goTab("data"); setTimeout(function(){ var i=$("meal-url"); if(i) i.focus(); },120); });
+    host.appendChild(b);
+    host.appendChild(el("div","sub","One paste on the Data tab and this becomes a one-tap button."));
+    host.lastChild.style.marginTop="9px";
+  }
+}
+
 function renderRules(){
   var host=$("rule-list"); host.innerHTML="";
   var rec=day(TODAY);
@@ -1448,7 +1513,7 @@ function renderLift(host,k){
       wl.setAttribute("for","w-"+idx);
       var wIn=el("input"); wIn.id="w-"+idx; wIn.type="number";
       wIn.inputMode=plates?"numeric":"decimal";
-      wIn.step=plates?"1":(ex.inc==="stack510"?"5":"0.5");
+      wIn.step=plates?"1":"0.5";
       wIn.placeholder=needW?"—":"0";
       var prevSet=st.i>0?arr[st.i-1]:null;
       if(prevSet&&prevSet.w!=null) wIn.value=prevSet.w;
@@ -1952,6 +2017,16 @@ function bindData(){
   });
 
   $("lift-pick").addEventListener("change",renderTrend);
+
+  var mu=$("meal-url");
+  if(mu){
+    mu.value=S.mealUrl||"";
+    mu.addEventListener("input",function(){
+      var v=mu.value.trim();
+      S.mealUrl = /^https?:\/\//i.test(v) ? v : null;
+      persist(); renderMealLink();
+    });
+  }
   $("comp-pick").addEventListener("change",renderComp);
 
   var sS=$("set-start"), sT=$("set-target");
@@ -2000,7 +2075,7 @@ function syncTargetInputs(){
 }
 
 function renderAll(){
-  renderHeader(); renderStrip(); renderSession(); renderRules();
+  renderHeader(); renderStrip(); renderSession(); renderRules(); renderMealLink();
   renderTrain(); renderTrend(); renderBlood(); renderSyncState(); syncTargetInputs();
 }
 load();
